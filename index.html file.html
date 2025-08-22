@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed Abdallah • Personal Website</title>
+  <meta name="description" content="Clean, fast, single‑file personal site with dark mode, smooth scrolling, animations, and social links." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    :root{
+      --bg: #0b0e13;
+      --card: #121621;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --brand: #6ee7b7;
+      --brand-2: #60a5fa;
+      --ring: rgba(110,231,183,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    [data-theme="light"]{
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #0ea5e9;
+      --brand-2: #22c55e;
+      --ring: rgba(14,165,233,.35);
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    .nav{
+      position:sticky;
+      top:0;
+      -webkit-backdrop-filter:saturate(180%) blur(12px);
+      backdrop-filter:saturate(180%) blur(12px);
+      background:color-mix(in hsl, var(--bg) 80%, transparent);
+      border-bottom:1px solid color-mix(in hsl, var(--text) 10%, transparent);
+      z-index:30
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .25s ease}
+    .brand .logo:hover{transform:rotate(-6deg) scale(1.05)}
+    .brand .logo span{font-weight:900;color:#0b1020}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{padding:8px 12px;border-radius:10px;color:var(--muted);transition:transform .2s ease, background .2s ease}
+    .menu a:hover,.menu a.active{color:var(--text);background:color-mix(in hsl, var(--text) 8%, transparent);transform:translateY(-2px)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b1020;font-weight:700;box-shadow:var(--shadow);border:none;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-ghost{background:transparent;border:1px solid color-mix(in hsl, var(--text) 15%, transparent);color:var(--text)}
+    .grid{display:grid;gap:22px}
+    .hero{padding:64px 0 24px}
+    .hero .grid{grid-template-columns: 1.2fr .8fr}
+    .card{background:var(--card);border:1px solid color-mix(in hsl, var(--text) 10%, transparent);border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-3px);border-color:color-mix(in hsl, var(--brand) 30%, var(--text) 10%)}
+    .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:.9rem}
+    .kicker .dot{width:8px;height:8px;background:var(--brand);border-radius:999px;box-shadow:0 0 0 6px var(--ring)}
+    h1{font-size:clamp(28px, 5vw, 48px);line-height:1.15;margin:10px 0 12px}
+    .lead{font-size:clamp(16px,2.5vw,19px);color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .tag{padding:6px 10px;border-radius:999px;background:color-mix(in hsl, var(--text) 10%, transparent);color:var(--text);font-size:.85rem;transition:transform .2s}
+    .tag:hover{transform:scale(1.05)}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid color-mix(in hsl, var(--text) 15%, transparent);transition:transform .2s ease, background .2s ease}
+    .social a:hover{transform:translateY(-3px);background:color-mix(in hsl, var(--text) 8%, transparent)}
+    .avatar{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:linear-gradient(135deg, #0ea5e9 0%, #9333ea 100%);position:relative}
+    .avatar img{width:100%;height:100%;object-fit:cover;mix-blend:luminosity;opacity:.85}
+    .section{padding:28px 0}
+    .section h2{font-size:clamp(22px,3.5vw,30px);margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{display:flex;flex-direction:column;gap:10px}
+    .project .thumb{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid color-mix(in hsl, var(--text) 10%, transparent);transition:transform .3s ease}
+    .project .thumb:hover{transform:scale(1.02)}
+    .pill{font-size:.8rem;color:var(--muted)}
+    .footer{padding:30px 0;color:var(--muted);border-top:1px solid color-mix(in hsl, var(--text) 10%, transparent)}
+
+    /* Responsive */
+    @media (max-width: 950px){
+      .hero .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .cards{grid-template-columns:1fr}
+      .nav-inner{padding-block:8px}
+    }
+  </style>
+  <script>
+    // Theme boot
+    (function(){
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" data-aos="fade-down" data-aos-duration="700">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="logo" aria-hidden="true"><span>MA</span></div>
+        <span>Mohamed Abdallah</span>
+      </a>
+      <div class="menu" role="navigation" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button id="themeBtn" class="btn-ghost" aria-label="Toggle dark mode">🌗</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero container">
+    <div class="grid">
+      <section class="card" data-aos="fade-up" data-aos-duration="800">
+        <div class="kicker"><span class="dot"></span> Hello, I'm</div>
+        <h1>
+          <span id="typeName"></span>
+        </h1>
+        <p class="lead">I blend strong communication with a growing passion for building web experiences. Based in Cairo, studying Social Work at Helwan University, and leveling up in modern frontend.</p>
+        <div class="tags" aria-label="Skill tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Sales</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#projects">View Projects ↗</a>
+          <a class="btn-ghost" href="#contact">Contact Me</a>
+        </div>
+        <!-- Social icons -->
+        <div class="social" aria-label="Social links">
+          <a href="https://www.facebook.com/share/19CYybMeYm/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.29.2 2.29.2v2.52h-1.29c-1.27 0-1.66.79-1.66 1.6V12h2.83l-.45 2.88h-2.38v6.99A10 10 0 0 0 22 12"/></svg>
+          </a>
+          <a href="https://www.instagram.com/m_7ame7o?igsh=Ync4Y3BseTYxZDQ3" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5m10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3m-5 3.8A5.2 5.2 0 1 1 6.8 13 5.2 5.2 0 0 1 12 7.8m0 2A3.2 3.2 0 1 0 15.2 13 3.2 3.2 0 0 0 12 9.8M18.25 6.5a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 18.25 6.5"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-abdallah-74404b356?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2.94 2.94 0 0 1 22 6v12a2.94 2.94 0 0 1-3 3H5a2.94 2.94 0 0 1-3-3V6a2.94 2.94 0 0 1 3-3Zm-8.4 15.6V10.5H8.05v8.1Zm-.75-9.2a1.2 1.2 0 1 0-1.2-1.19 1.19 1.19 0 0 0 1.2 1.19ZM19 18.6v-4.34c0-2.31-1.23-3.38-2.88-3.38a2.48 2.48 0 0 0-2.24 1.23h-.05V10.5H11.5a.09.09 0 0 0-.1.09v8h2.33v-4.15a1.62 1.62 0 0 1 0-.33A1.52 1.52 0 0 1 15.9 12a1.43 1.43 0 0 1 1.6 1.53v5.07Z"/></svg>
+          </a>
+          <a href="https://wa.me/qr/NOU5DMY4FOIOI1" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.05 24l1.68-6.14a11.86 11.86 0 1 1 4.39 4.36Zm6.59-3.59c1.66.99 3.6 1.52 5.63 1.52h.01a9.86 9.86 0 1 0-9.85-9.86 9.82 9.82 0 0 0 1.52 5.59l.1.15-1 3.64Zm9.1-4.9c-.27-.14-1.61-.8-1.86-.89s-.43-.14-.61.14-.7.89-.86 1.07-.32.21-.59.07a8 8 0 0 1-2.36-1.45A8.87 8.87 0 0 1 7.8 12c-.15-.27 0-.42.12-.56s.27-.32.4-.49a1.86 1.86 0 0 0 .27-.45.5.5 0 0 0 0-.47c0-.13-.61-1.46-.83-2s-.44-.47-.61-.48h-.52a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.22 5.3 5.3 0 0 0 1.11 2.84 12 12 0 0 0 4.62 4.39 15.82 15.82 0 0 0 1.6.74 3.86 3.86 0 0 0 1.77.11 2.89 2.89 0 0 0 1.9-1.33 2.35 2.35 0 0 0 .16-1.33c-.07-.1-.25-.16-.53-.3Z"/></svg>
+          </a>
+        </div>
+      </section>
+      <aside class="card" data-aos="fade-left" data-aos-duration="900">
+        <div class="avatar" aria-label="Profile photo placeholder">
+          <!-- هانضيف صورتك بعدين -->
+          <img alt="Abstract gradient avatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop"/>
+        </div>
+        <p class="muted" style="margin-top:12px">Tip: Replace the image URL with your photo later. All content is in this single file—easy to edit and share.</p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section container">
+    <div class="grid" style="grid-template-columns:1fr 1fr;">
+      <div class="card" data-aos="fade-up" data-aos-duration="700">
+        <h2>About</h2>
+        <p>I’m a 20‑year‑old student at <strong>Helwan University (Social Work)</strong> and currently work as an <strong>Account Sales Manager at Orange</strong>. I enjoy solving problems, reading people, and turning ideas into simple, useful web pages like this one.</p>
+        <p>When I’m not studying or working, I experiment with UI/UX, write scripts for mystery videos, and learn by building.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="80">
+        <h2>Quick Facts</h2>
+        <ul class="muted">
+          <li>Location: Cairo, Egypt</li>
+          <li>Languages: Arabic (Egyptian), English</li>
+          <li>Focus: Frontend fundamentals → React</li>
+          <li>Interests: Content creation, sales psychology, football</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section container">
+    <div class="card" data-aos="zoom-in" data-aos-duration="700">
+      <h2>Skills</h2>
+      <div class="tags" aria-label="Skill tags">
+        <span class="tag">Semantic HTML</span>
+        <span class="tag">Modern CSS</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Vanilla JS</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Negotiation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section container">
+    <div class="card" data-aos="fade-up" data-aos-duration="700">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <h2>Projects</h2>
+        <a class="btn-ghost" href="#" onclick="alert('Add your GitHub link here!')">GitHub</a>
+      </div>
+      <div class="cards">
+        <article class="project" data-aos="fade-up" data-aos-delay="40">
+          <div class="thumb"><img alt="Landing page preview" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Clean Landing Page</strong>
+            <span class="pill">HTML • CSS • JS</span>
+          </div>
+          <p class="muted">A fast, minimal landing page with dark mode and smooth sections—this site’s structure is a template you can reuse.</p>
+          <div class="tags">
+            <span class="tag">Accessible</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </article>
+        <article class="project" data-aos="fade-up" data-aos-delay="120">
+          <div class="thumb"><img alt="Portfolio grid" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Portfolio Grid</strong>
+            <span class="pill">CSS Grid</span>
+          </div>
+          <p class="muted">A grid layout for showcasing work or case studies with hover effects and clean typography.</p>
+          <div class="tags">
+            <span class="tag">Grid</span>
+            <span class="tag">Layout</span>
+          </div>
+        </article>
+        <article class="project" data-aos="fade-up" data-aos-delay="200">
+          <div class="thumb"><img alt="Contact form" src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=1200&auto=format&fit=crop"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Contact Form UI</strong>
+            <span class="pill">Vanilla JS</span>
+          </div>
+          <p class="muted">A simple, validated contact form with copy‑to‑clipboard and toast notifications.</p>
+          <div class="tags">
+            <span class="tag">Forms</span>
+            <span class="tag">UX</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section container">
+    <div class="card" data-aos="fade-up" data-aos-duration="700">
+      <h2>Experience</h2>
+      <div class="cards">
+        <div class="project" data-aos="fade-up" data-aos-delay="60">
+          <strong>Account Sales Manager · Orange</strong>
+          <span class="pill">2024 — Present · Cairo</span>
+          <p class="muted">Manage client relationships, identify growth opportunities, and drive solution adoption. Built playbooks that improved conversion and reduced churn.</p>
+        </div>
+        <div class="project" data-aos="fade-up" data-aos-delay="120">
+          <strong>Student · Helwan University</strong>
+          <span class="pill">Faculty of Social Work</span>
+          <p class="muted">Researching community dynamics and communication—skills I use daily in sales and content creation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container">
+    <div class="card" data-aos="fade-up" data-aos-duration="700">
+      <h2>Contact</h2>
+      <form id="contactForm" style="display:grid;gap:12px;max-width:720px">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <label>Full name
+            <input required name="name" class="input" placeholder="Your name" />
+          </label>
+          <label>Email
+            <input required type="email" name="email" class="input" placeholder="you@example.com" />
+          </label>
+        </div>
+        <label>Message
+          <textarea required name="message" class="input" rows="5" placeholder="Tell me about your project or say hi ✌️"></textarea>
+        </label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" type="submit">Send Message</button>
+          <button class="btn-ghost" type="button" id="copyEmail">Copy Email</button>
+          <span id="toast" aria-live="polite" class="muted" style="opacity:.85"></span>
+        </div>
+        <!-- Social quick links under form -->
+        <div class="social" style="margin-top:12px">
+          <a href="https://www.facebook.com/share/19CYybMeYm/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.29.2 2.29.2v2.52h-1.29c-1.27 0-1.66.79-1.66 1.6V12h2.83l-.45 2.88h-2.38v6.99A10 10 0 0 0 22 12"/></svg>
+          </a>
+          <a href="https://www.instagram.com/m_7ame7o?igsh=Ync4Y3BseTYxZDQ3" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5m10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3m-5 3.8A5.2 5.2 0 1 1 6.8 13 5.2 5.2 0 0 1 12 7.8m0 2A3.2 3.2 0 1 0 15.2 13 3.2 3.2 0 0 0 12 9.8M18.25 6.5a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 18.25 6.5"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-abdallah-74404b356?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2.94 2.94 0 0 1 22 6v12a2.94 2.94 0 0 1-3 3H5a2.94 2.94 0 0 1-3-3V6a2.94 2.94 0 0 1 3-3Zm-8.4 15.6V10.5H8.05v8.1Zm-.75-9.2a1.2 1.2 0 1 0-1.2-1.19 1.19 1.19 0 0 0 1.2 1.19ZM19 18.6v-4.34c0-2.31-1.23-3.38-2.88-3.38a2.48 2.48 0 0 0-2.24 1.23h-.05V10.5H11.5a.09.09 0 0 0-.1.09v8h2.33v-4.15a1.62 1.62 0 0 1 0-.33A1.52 1.52 0 0 1 15.9 12a1.43 1.43 0 0 1 1.6 1.53v5.07Z"/></svg>
+          </a>
+          <a href="https://wa.me/qr/NOU5DMY4FOIOI1" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.05 24l1.68-6.14a11.86 11.86 0 1 1 4.39 4.36Zm6.59-3.59c1.66.99 3.6 1.52 5.63 1.52h.01a9.86 9.86 0 1 0-9.85-9.86 9.82 9.82 0 0 0 1.52 5.59l.1.15-1 3.64Zm9.1-4.9c-.27-.14-1.61-.8-1.86-.89s-.43-.14-.61.14-.7.89-.86 1.07-.32.21-.59.07a8 8 0 0 1-2.36-1.45A8.87 8.87 0 0 1 7.8 12c-.15-.27 0-.42.12-.56s.27-.32.4-.49a1.86 1.86 0 0 0 .27-.45.5.5 0 0 0 0-.47c0-.13-.61-1.46-.83-2s-.44-.47-.61-.48h-.52a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.22 5.3 5.3 0 0 0 1.11 2.84 12 12 0 0 0 4.62 4.39 15.82 15.82 0 0 0 1.6.74 3.86 3.86 0 0 0 1.77.11 2.89 2.89 0 0 0 1.9-1.33 2.35 2.35 0 0 0 .16-1.33c-.07-.1-.25-.16-.53-.3Z"/></svg>
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer container" data-aos="fade-up" data-aos-duration="700">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <small>© <span id="year"></span> Mohamed Abdallah. All rights reserved.</small>
+      <div class="social">
+        <a href="https://www.facebook.com/share/19CYybMeYm/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.29.2 2.29.2v2.52h-1.29c-1.27 0-1.66.79-1.66 1.6V12h2.83l-.45 2.88h-2.38v6.99A10 10 0 0 0 22 12"/></svg>
+        </a>
+        <a href="https://www.instagram.com/m_7ame7o?igsh=Ync4Y3BseTYxZDQ3" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5m10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3m-5 3.8A5.2 5.2 0 1 1 6.8 13 5.2 5.2 0 0 1 12 7.8m0 2A3.2 3.2 0 1 0 15.2 13 3.2 3.2 0 0 0 12 9.8M18.25 6.5a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 18.25 6.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mohamed-abdallah-74404b356?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2.94 2.94 0 0 1 22 6v12a2.94 2.94 0 0 1-3 3H5a2.94 2.94 0 0 1-3-3V6a2.94 2.94 0 0 1 3-3Zm-8.4 15.6V10.5H8.05v8.1Zm-.75-9.2a1.2 1.2 0 1 0-1.2-1.19 1.19 1.19 0 0 0 1.2 1.19ZM19 18.6v-4.34c0-2.31-1.23-3.38-2.88-3.38a2.48 2.48 0 0 0-2.24 1.23h-.05V10.5H11.5a.09.09 0 0 0-.1.09v8h2.33v-4.15a1.62 1.62 0 0 1 0-.33A1.52 1.52 0 0 1 15.9 12a1.43 1.43 0 0 1 1.6 1.53v5.07Z"/></svg>
+        </a>
+        <a href="https://wa.me/qr/NOU5DMY4FOIOI1" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.05 24l1.68-6.14a11.86 11.86 0 1 1 4.39 4.36Zm6.59-3.59c1.66.99 3.6 1.52 5.63 1.52h.01a9.86 9.86 0 1 0-9.85-9.86 9.82 9.82 0 0 0 1.52 5.59l.1.15-1 3.64Zm9.1-4.9c-.27-.14-1.61-.8-1.86-.89s-.43-.14-.61.14-.7.89-.86 1.07-.32.21-.59.07a8 8 0 0 1-2.36-1.45A8.87 8.87 0 0 1 7.8 12c-.15-.27 0-.42.12-.56s.27-.32.4-.49a1.86 1.86 0 0 0 .27-.45.5.5 0 0 0 0-.47c0-.13-.61-1.46-.83-2s-.44-.47-.61-.48h-.52a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.22 5.3 5.3 0 0 0 1.11 2.84 12 12 0 0 0 4.62 4.39 15.82 15.82 0 0 0 1.6.74 3.86 3.86 0 0 0 1.77.11 2.89 2.89 0 0 0 1.9-1.33 2.35 2.35 0 0 0 .16-1.33c-.07-.1-.25-.16-.53-.3Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    /* Form inputs */
+    label{display:grid;gap:6px;font-weight:600}
+    .input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in hsl, var(--text) 15%, transparent);background:transparent;color:var(--text);outline:none;transition:border-color .2s, box-shadow .2s}
+    .input:focus{border-color:var(--brand);box-shadow:0 0 0 6px var(--ring)}
+  </style>
+
+  <!-- Typed.js for typing effect -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Theme toggle
+    const btn = document.getElementById('themeBtn');
+    btn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      btn.setAttribute('aria-label', next === 'light' ? 'Activate dark mode' : 'Activate light mode');
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    form?.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      setTimeout(() => {
+        toast.textContent = `Thanks, ${data.name}! I will reply to ${data.email} soon.`;
+      }, 200);
+      form.reset();
+    });
+
+    // Copy email
+    document.getElementById('copyEmail')?.addEventListener('click', async () => {
+      const email = 'mo7620m@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        toast.textContent = 'Email copied to clipboard ✅';
+      } catch {
+        toast.textContent = 'Could not copy email, long-press to copy.';
+      }
+    });
+
+    // Typed headline
+    new Typed('#typeName', {
+      strings: [
+        'Mohamed Abdallah — <strong>Account Sales Manager</strong>',
+        'Mohamed Abdallah — <strong>Aspiring Web Developer</strong>',
+        'Mohamed Abdallah — <strong>Content Creator</strong>'
+      ],
+      typeSpeed: 35,
+      backSpeed: 22,
+      backDelay: 1200,
+      smartBackspace: true,
+      loop: true
+    });
+
+    // Init AOS
+    AOS.init({ once: true, offset: 80, duration: 600, easing: 'ease-out-cubic' });
+  </script>
+</body>
+</html>
